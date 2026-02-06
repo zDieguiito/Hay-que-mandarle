@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parejo - App de Pareja</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="hero">
+      <div class="hero__controls">
+        <label class="field">
+          <span>Nombre 1</span>
+          <input id="nameOne" type="text" placeholder="Diego" />
+        </label>
+        <label class="field">
+          <span>Nombre 2</span>
+          <input id="nameTwo" type="text" placeholder="Plata" />
+        </label>
+        <label class="field">
+          <span>Fecha de aniversario</span>
+          <input id="anniversary" type="date" />
+        </label>
+        <button class="btn" id="saveCouple">Guardar</button>
+      </div>
+      <div class="hero__summary">
+        <h1 id="coupleTitle">Diego ❤ Plata</h1>
+        <p id="anniversaryText">Juntos desde ...</p>
+        <div class="stats">
+          <div>
+            <strong id="daysTogether">0</strong>
+            <span>Días</span>
+          </div>
+          <div>
+            <strong id="monthsTogether">0</strong>
+            <span>Meses</span>
+          </div>
+          <div>
+            <strong id="yearsTogether">0</strong>
+            <span>Años</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <div class="card__header">
+          <h2>Mensajes</h2>
+          <button class="btn btn--ghost" id="addMessage">Agregar</button>
+        </div>
+        <ul class="list" id="messagesList"></ul>
+      </section>
+
+      <section class="card">
+        <div class="card__header">
+          <h2>Ruleta NFC</h2>
+          <button class="btn btn--ghost" id="addRoulette">Agregar tiro</button>
+        </div>
+        <div class="roulette__result" id="rouletteResult">
+          <span>Presiona “Girar” para elegir un tiro con NFC.</span>
+        </div>
+        <ul class="list" id="rouletteList"></ul>
+        <button class="btn" id="spinRoulette">Girar ruleta</button>
+      </section>
+
+      <section class="card card--wide">
+        <h2>Notas</h2>
+        <p>
+          Cada tiro de ruleta debe tener un NFC configurado. Usa el campo “ID NFC” para
+          registrar el identificador que quieras asignar. Cuando giras la ruleta se muestra
+          el resultado con su NFC asociado.
+        </p>
+      </section>
+    </main>
+  </div>
+
+  <template id="messageItemTemplate">
+    <li class="list__item">
+      <input class="input" type="text" />
+      <div class="item__actions">
+        <button class="btn btn--ghost btn--small" data-action="remove">Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <template id="rouletteItemTemplate">
+    <li class="list__item">
+      <div class="roulette__fields">
+        <input class="input" type="text" placeholder="Descripción" data-field="label" />
+        <input class="input" type="text" placeholder="ID NFC" data-field="nfc" />
+      </div>
+      <div class="item__actions">
+        <button class="btn btn--ghost btn--small" data-action="remove">Eliminar</button>
+      </div>
+    </li>
+  </template>
+
+  <script src="app.js"></script>
+</body>
+</html>
